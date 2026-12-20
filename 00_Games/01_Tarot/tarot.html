@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Le tarot de Nao Faustine et des 4 fils de pute</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="menu">
+        <h1>Le tarot de Nao Faustine et des 4 fils de pute</h1>
+        <input type="text" id="pseudoInput" placeholder="Pseudo" maxlength="15">
+        <h2>Choisissez votre numéro de joueur :</h2>
+
+        <form id="tarot-form">
+            <div class="choices" role="radiogroup" aria-label="Choisissez votre numéro de joueur">
+                <label class="choice"><input type="radio" name="seat" value="1" checked><span>1</span></label>
+                <label class="choice"><input type="radio" name="seat" value="2"><span>2</span></label>
+                <label class="choice"><input type="radio" name="seat" value="3"><span>3</span></label>
+                <label class="choice"><input type="radio" name="seat" value="4"><span>4</span></label>
+                <label class="choice"><input type="radio" name="seat" value="5"><span>5</span></label>
+            </div>
+
+            <button id="btnJouer" type="submit">Jouer !</button>
+            <p id="message" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <section id="game">
+        <canvas id="gameCanvas"></canvas>
+        <section id="hand" aria-label="Votre main"></section>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#007AFF" />
+  <title>CookBook</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/cookbook-icon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Barre de navigation supérieure (NavigationStack) -->
+    <header id="nav-header" class="nav-header">
+      <div class="nav-header-inner">
+        <div class="nav-left">
+          <button id="btn-nav-back" class="nav-back-btn hidden" type="button" aria-label="Retour">
+            <span class="nav-back-icon" id="nav-back-icon"></span>
+            <span id="nav-back-label">CookBook</span>
+          </button>
+          <div id="nav-brand" class="nav-brand">
+            <img src="assets/icons/cookbook-icon.svg" alt="Icône CookBook" class="nav-brand-icon" />
+          </div>
+        </div>
+        <h1 id="nav-title" class="nav-title">CookBook</h1>
+        <div id="nav-actions" class="nav-actions"></div>
+      </div>
+    </header>
+
+    <!-- Contenu principal des vues -->
+    <main id="main-content" class="main-content" role="main">
+      <!-- 01_BookView : Accueil du cahier -->
+      <section id="view-book" class="view active" aria-label="Cahier de recettes">
+        <div id="book-container"></div>
+      </section>
+
+      <!-- 01_BookView : TagView -->
+      <section id="view-tag" class="view" aria-label="Recettes par tag">
+        <div id="tag-view-container"></div>
+      </section>
+
+      <!-- 01_BookView : RecipeView -->
+      <section id="view-recipe" class="view" aria-label="Détail de la recette">
+        <div id="recipe-view-container"></div>
+      </section>
+
+      <!-- 02_PlanningView -->
+      <section id="view-planning" class="view" aria-label="Planning">
+        <div class="empty-view planning-view">
+          <div id="planning-icon" class="empty-icon"></div>
+          <h2 class="empty-title">Planning</h2>
+          <p class="empty-desc">
+            Planification des repas et génération automatique de la liste de courses prévues prochainement.
+          </p>
+        </div>
+      </section>
+
+      <!-- 03_SettingsView -->
+      <section id="view-settings" class="view" aria-label="Settings">
+        <div id="settings-container" class="form-container"></div>
+      </section>
+
+      <!-- 03_SettingsView : AppliancesView -->
+      <section id="view-appliances" class="view" aria-label="Équipements de cuisine">
+        <div id="appliances-container" class="form-container"></div>
+      </section>
+
+      <!-- 04_SearchView -->
+      <section id="view-search" class="view" aria-label="Recherche">
+        <div class="search-bar-wrap">
+          <div class="search-field">
+            <span id="search-input-icon" class="search-field-icon"></span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search..."
+              autocomplete="off"
+              aria-label="Rechercher une recette, un ingrédient ou un tag"
+            />
+            <button id="btn-search-clear" class="search-clear-btn hidden" type="button" aria-label="Effacer la recherche"></button>
+          </div>
+        </div>
+        <div id="search-results-container"></div>
+      </section>
+    </main>
+
+    <!-- Barre d'onglets flottante style iOS 26 (TabView + bouton Recherche séparé) -->
+    <nav id="tab-bar" class="tab-bar" aria-label="Navigation principale">
+      <div class="tab-pill-group">
+        <button class="tab-btn active" type="button" data-tab="book" aria-current="page">
+          <span class="tab-icon" data-icon="book.fill"></span>
+          <span class="tab-label">Cahier</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="planning">
+          <span class="tab-icon" data-icon="calendar"></span>
+          <span class="tab-label">Planning</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="settings">
+          <span class="tab-icon" data-icon="gear"></span>
+          <span class="tab-label">Settings</span>
+        </button>
+      </div>
+      <button id="btn-tab-search" class="tab-search-btn" type="button" data-tab="search" aria-label="Search">
+        <span class="tab-icon" data-icon="magnifyingglass"></span>
+      </button>
+    </nav>
+
+    <!-- Sheet / Modale générique (AddRecipe, EditRecipe, AddTag, AddAppliance, EditAppliance, WhatsNew, ComingSoon, Exporter) -->
+    <div id="sheet-backdrop" class="sheet-backdrop hidden" aria-hidden="true">
+      <div id="sheet-dialog" class="sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <header class="sheet-header">
+          <div id="sheet-left-action" class="sheet-header-side left"></div>
+          <h2 id="sheet-title" class="sheet-title"></h2>
+          <div id="sheet-right-action" class="sheet-header-side right"></div>
+        </header>
+        <div id="sheet-body" class="sheet-body"></div>
+      </div>
+    </div>
+
+    <!-- Boîte de confirmation / Alerte (équivalent .alert et .confirmationDialog) -->
+    <div id="alert-backdrop" class="alert-backdrop hidden" aria-hidden="true">
+      <div class="alert-box" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-message">
+        <h3 id="alert-title" class="alert-title"></h3>
+        <p id="alert-message" class="alert-message"></p>
+        <div id="alert-actions" class="alert-actions"></div>
+      </div>
+    </div>
+
+    <!-- Overlay de progression pour l'export JSON -->
+    <div id="export-overlay" class="export-overlay hidden" aria-hidden="true">
+      <div class="export-card">
+        <div class="progress-track">
+          <div id="export-progress-fill" class="progress-fill"></div>
+        </div>
+        <p class="export-label">Exportation des recettes…</p>
+      </div>
+    </div>
+
+    <!-- Toast de notification légère -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts JavaScript séparés -->
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
